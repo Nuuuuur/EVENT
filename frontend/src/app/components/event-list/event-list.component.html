@@ -1,0 +1,70 @@
+<div class="page">
+  <header class="hero">
+    <div>
+      <p class="kicker">Discover Now</p>
+      <h1>Unique Events Await You</h1>
+      <p class="subtitle">Search for events by keyword, location, or date and register with a single click.</p>
+    </div>
+    <div class="actions">
+      <button class="ghost" routerLink="/notifications" *ngIf="auth.isAuthenticated()">Notifications</button>
+      <button routerLink="/dashboard" *ngIf="isOrganizer()">Organizer Panel</button>
+    </div>
+  </header>
+
+  <section class="search-bar">
+    <form [formGroup]="filters" (ngSubmit)="loadEvents()">
+      <div class="search-input-wrapper">
+        <input type="text" formControlName="keyword" placeholder="Search events...">
+        <select formControlName="location" class="city-select">
+          <option value="">All Cities</option>
+          <option *ngFor="let city of cities" [value]="city">{{ city }}</option>
+        </select>
+        <button type="submit">Search</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="alerts">
+    <div class="info" *ngIf="loading">Loading events...</div>
+    <div class="success" *ngIf="message">{{ message }}</div>
+    <div class="error" *ngIf="error">{{ error }}</div>
+  </section>
+
+  <section class="grid" *ngIf="!loading">
+
+    <div class="empty-state" *ngIf="events.length === 0">
+      <div class="illustration">🌌</div>
+      <h3>No Events Found</h3>
+      <p>We couldn't find any events matching your search. Try changing the city or keywords.</p>
+      <button (click)="resetFilters()">Clear Filters</button>
+    </div>
+
+    <article class="card" *ngFor="let event of events">
+      <div class="card-image" *ngIf="event.imageUrl">
+        <img [src]="event.imageUrl" [alt]="event.title">
+      </div>
+      <div class="card-header">
+        <div>
+          <p class="badge">{{ event.type || 'Event' }}</p>
+          <h3>{{ event.title }}</h3>
+          <p class="muted">{{ event.location || 'Location TBA' }}</p>
+        </div>
+        <span class="date" *ngIf="event.startDate">{{ event.startDate | date:'dd MMM, HH:mm' }}</span>
+      </div>
+      <p class="desc">{{ event.description }}</p>
+      <div class="meta">
+        <span><strong>Participants:</strong> {{ event.currentParticipants || 0 }}{{ event.maxParticipants ? ' / ' +
+          event.maxParticipants : '' }}</span>
+        <span *ngIf="event.endDate"><strong>End:</strong> {{ event.endDate | date:'dd MMM, HH:mm' }}</span>
+      </div>
+      <div class="buttons">
+        <button class="ghost" [routerLink]="['/events', event.id]">Details</button>
+        <ng-container *ngIf="!isOrganizer()">
+          <button (click)="register(event.id)">Register</button>
+          <button class="ghost" (click)="cancel(event.id)">Cancel</button>
+        </ng-container>
+        <button *ngIf="isOrganizer()" routerLink="/dashboard">Manage</button>
+      </div>
+    </article>
+  </section>
+</div>

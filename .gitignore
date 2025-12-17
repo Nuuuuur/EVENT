@@ -1,0 +1,9 @@
+**/target/
+**/node_modules/
+**/.idea/
+**/.vscode/
+**/*.log
+**/.angular/
+dist/
+.DS_Store
+*.iml

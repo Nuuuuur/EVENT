@@ -1,0 +1,156 @@
+<div class="dashboard page-rtl">
+  <header class="top">
+    <div>
+      <p class="kicker">Dashboard</p>
+      <h1>My Events</h1>
+      <p class="muted">Create, edit and manage your events directly from here.</p>
+    </div>
+    <a routerLink="/events" class="btn-ghost">Back to Events</a>
+  </header>
+
+  <section class="stats" *ngIf="stats">
+    <div class="stat-card">
+      <p>Total</p>
+      <strong>{{ stats.totalEvents }}</strong>
+    </div>
+    <div class="stat-card">
+      <p>Upcoming</p>
+      <strong>{{ stats.upcomingEvents }}</strong>
+    </div>
+    <div class="stat-card">
+      <p>Past</p>
+      <strong>{{ stats.pastEvents }}</strong>
+    </div>
+    <div class="stat-card">
+      <p>Participants</p>
+      <strong>{{ stats.totalParticipants }}</strong>
+    </div>
+  </section>
+
+  <section class="form-card">
+    <div class="form-header">
+      <h3>{{ editingId ? 'Edit Event' : 'Create New Event' }}</h3>
+      <button class="btn-ghost" *ngIf="editingId" (click)="resetForm()">Cancel Edit</button>
+    </div>
+    <p class="helper">Required fields: Title, Description, Start, End. Others are optional.</p>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="row">
+        <label class="full-width">
+          Event Title
+          <input type="text" formControlName="title" required placeholder="Ex: Tech Workshop">
+          <span class="field-error" *ngIf="form.controls.title.invalid && form.controls.title.touched">Title is
+            required</span>
+        </label>
+      </div>
+
+      <div class="row">
+        <label class="full-width">
+          Event Description
+          <textarea rows="4" formControlName="description" required
+            placeholder="Write a catchy description..."></textarea>
+          <span class="field-error"
+            *ngIf="form.controls.description.invalid && form.controls.description.touched">Description is
+            required</span>
+        </label>
+      </div>
+
+      <div class="grid-2">
+        <label>
+          Event Type
+          <div class="select-wrapper">
+            <select formControlName="type">
+              <option value="" disabled selected>Select type</option>
+              <option *ngFor="let t of eventTypes" [value]="t">{{ t }}</option>
+            </select>
+          </div>
+        </label>
+        <label>
+          Location
+          <div class="select-wrapper">
+            <select formControlName="location">
+              <option value="" disabled selected>Select city</option>
+              <option *ngFor="let c of cities" [value]="c">{{ c }}</option>
+            </select>
+          </div>
+        </label>
+      </div>
+
+      <div class="grid-2">
+        <label>
+          Start Date
+          <input type="datetime-local" formControlName="startDate" required>
+          <span class="field-error" *ngIf="form.controls.startDate.invalid && form.controls.startDate.touched">Start
+            date is required</span>
+        </label>
+        <label>
+          End Date
+          <input type="datetime-local" formControlName="endDate" required>
+          <span class="field-error" *ngIf="form.controls.endDate.invalid && form.controls.endDate.touched">End date is
+            required</span>
+        </label>
+      </div>
+
+      <div class="grid-3">
+        <label>
+          Max Participants
+          <input type="number" min="1" formControlName="maxParticipants" placeholder="0 = Unlimited">
+        </label>
+
+        <div class="file-upload-container">
+          <label>Event Image</label>
+          <div class="drop-zone" (click)="fileInput.click()" (drop)="onDrop($event)" (dragover)="onDragOver($event)">
+            <input #fileInput type="file" (change)="onFileSelected($event)" accept="image/*" hidden>
+            <div *ngIf="!imagePreview" class="placeholder">
+              <span>🖼️</span>
+              <p>Click or drag image here</p>
+            </div>
+            <div *ngIf="imagePreview" class="preview">
+              <img [src]="imagePreview" alt="Preview">
+              <button type="button" (click)="removeImage($event)">×</button>
+            </div>
+          </div>
+          <input type="hidden" formControlName="imageUrl">
+        </div>
+      </div>
+
+      <button type="submit" class="submit-btn">{{ editingId ? 'Update Event' : 'Publish Event' }}</button>
+    </form>
+
+    <div class="alert success" *ngIf="success">{{ success }}</div>
+    <div class="alert error" *ngIf="error">{{ error }}</div>
+  </section>
+
+  <section class="list">
+    <h3>Event List</h3>
+    <p class="muted" *ngIf="!events.length && !loading">No events yet. Create your first event!</p>
+
+    <div class="event-grid">
+      <article class="card" *ngFor="let event of events">
+        <div class="card-status-strip"></div>
+        <header>
+          <div>
+            <p class="badge">{{ event.type || 'Event' }}</p>
+            <h4>{{ event.title }}</h4>
+            <p class="muted">{{ event.location || 'Location TBA' }}</p>
+          </div>
+        </header>
+
+        <div class="card-body">
+          <p class="desc">{{ event.description }}</p>
+          <div class="meta-info">
+            <span>🗓️ {{ event.startDate | date:'shortDate' }}</span>
+            <span>👥 {{ event.currentParticipants || 0 }}{{ event.maxParticipants ? ' / ' + event.maxParticipants : ''
+              }}</span>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn-icon edit" (click)="edit(event)">Edit</button>
+          <button class="btn-icon view" [routerLink]="['/events', event.id]">Details</button>
+          <button class="btn-icon delete" (click)="delete(event.id)">Delete</button>
+        </div>
+      </article>
+    </div>
+  </section>
+</div>

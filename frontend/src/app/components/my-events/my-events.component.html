@@ -1,0 +1,55 @@
+<div class="page">
+    <div class="header">
+        <p class="kicker">My Calendar</p>
+        <h1>Your Events</h1>
+        <p class="subtitle">Manage the events you are attending.</p>
+    </div>
+
+    <section class="events-section">
+        <h2>🚀 Upcoming Events</h2>
+        <p class="empty-msg" *ngIf="upcoming.length === 0 && !loading">No upcoming events found.</p>
+
+        <div class="grid">
+            <article class="card" *ngFor="let event of upcoming">
+                <div class="card-image" *ngIf="event.imageUrl">
+                    <img [src]="event.imageUrl" [alt]="event.title">
+                </div>
+                <div class="card-content">
+                    <div class="meta-tags">
+                        <span class="badg">{{ event.type }}</span>
+                        <span class="date-tag">{{ event.startDate | date:'MMM d' }}</span>
+                    </div>
+                    <h3>{{ event.title }}</h3>
+                    <p class="loc">📍 {{ event.location }}</p>
+                    <div class="actions">
+                        <button class="ghost" [routerLink]="['/events', event.id]">Details</button>
+                        <button class="danger" (click)="cancel(event.id)">Cancel Registration</button>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="events-section past">
+        <h2>📅 Past Events</h2>
+        <p class="empty-msg" *ngIf="past.length === 0 && !loading">You haven't attended any past events.</p>
+
+        <div class="grid">
+            <article class="card muted-card" *ngFor="let event of past">
+                <div class="card-image grayscale" *ngIf="event.imageUrl">
+                    <img [src]="event.imageUrl" [alt]="event.title">
+                </div>
+                <div class="card-content">
+                    <h3>{{ event.title }}</h3>
+                    <p class="date">{{ event.startDate | date:'mediumDate' }}</p>
+                    <button class="ghost small" [routerLink]="['/events', event.id]">View Again</button>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <div class="loading" *ngIf="loading">Loading your events...</div>
+    <div class="error" *ngIf="error">{{ error }}</div>
+</div>

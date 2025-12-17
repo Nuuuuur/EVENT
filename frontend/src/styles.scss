@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+// Design System Variables - Radiant Palette
+$primary: #ff5722; // Vibrant Orange
+$primary-dark: #e64a19; // Deep Orange
+$primary-light: #ff8a50; // Light Orange
+$secondary: #009688; // Teal
+$accent: #ffc107; // Amber/Yellow
+$danger: #f44336;
+$warning: #ffb300;
+$dark: #263238; // Blue Grey 900
+$dark-secondary: #455a64;
+$light: #fff3e0; // Orange 50 (Warm background)
+$light-secondary: #e0f2f1; // Teal 50
+$border: #ffccbc; // Orange 100
+$text-primary: #212121;
+$text-secondary: #757575;
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif; // English friendly font
+  background: #fdfbf7; // Very subtle warm white
+  color: $text-primary;
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: 'Cairo', sans-serif;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 12px;
+}
+
+input,
+textarea,
+select {
+  font-family: 'Cairo', sans-serif;
+}
+
+main {
+  min-height: calc(100vh - 64px);
+}
+
+// Scrollbar style
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: $light;
+}
+
+::-webkit-scrollbar-thumb {
+  background: $primary-light;
+  border-radius: 5px;
+
+  &:hover {
+    background: $primary;
+  }
+}

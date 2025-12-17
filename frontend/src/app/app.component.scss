@@ -1,0 +1,224 @@
+@import '../styles.scss';
+
+// App Shell Layout
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: $light;
+}
+
+// Navigation Bar
+.topbar {
+  background: white;
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-top: 5px solid $primary; // Solid orange top strip
+}
+
+.topbar-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 2rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: $primary;
+  text-decoration: none;
+
+  .brand-logo {
+    height: 45px;
+    width: auto;
+  }
+}
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  background: $light-secondary;
+  padding: 0.8rem 1.5rem;
+  border-radius: 50px;
+
+  a {
+    font-weight: 700;
+    color: $dark-secondary;
+    font-size: 1rem;
+    transition: all 0.3s;
+    position: relative;
+    text-decoration: none;
+
+    &:hover,
+    &.active {
+      color: $secondary;
+    }
+  }
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+  .user-badge {
+    background: $primary-light;
+    color: #fff;
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+}
+
+.btn-solid {
+  background: $primary;
+  color: white;
+  padding: 0.6rem 1.4rem;
+  border-radius: 50px;
+  font-weight: 700;
+  transition: transform 0.2s;
+  text-decoration: none;
+  display: inline-block;
+
+  &:hover {
+    background: $primary-dark;
+    transform: translateY(-2px);
+  }
+}
+
+.btn-ghost {
+  background: transparent;
+  color: $primary;
+  padding: 0.6rem 1.4rem;
+  font-weight: 700;
+  border: 2px solid transparent;
+  border-radius: 50px;
+  text-decoration: none;
+  display: inline-block;
+
+  &:hover {
+    border-color: $primary-light;
+    background: $light;
+  }
+}
+
+// Main Content
+.content {
+  flex: 1;
+}
+
+// Footer
+.footer {
+  background: linear-gradient(135deg, $secondary, darken($secondary, 10%));
+  color: white;
+  margin-top: auto;
+  position: relative;
+}
+
+.footer-wave {
+  line-height: 0;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 60px;
+  }
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 2rem 4rem;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 4rem;
+
+  h3 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: $accent;
+  }
+
+  h4 {
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+    padding-bottom: 0.5rem;
+    display: inline-block;
+  }
+
+  p {
+    opacity: 0.9;
+    line-height: 1.8;
+  }
+
+  ul {
+    list-style: none;
+
+    li {
+      margin-bottom: 0.8rem;
+
+      a {
+        color: white;
+        opacity: 0.8;
+        transition: opacity 0.3s;
+        text-decoration: none;
+
+        &:hover {
+          opacity: 1;
+          font-weight: 700;
+        }
+      }
+    }
+  }
+}
+
+.socials {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+  font-size: 1.5rem;
+
+  span {
+    cursor: pointer;
+    transition: transform 0.2s;
+
+    &:hover {
+      transform: scale(1.2);
+    }
+  }
+}
+
+.copyright {
+  text-align: center;
+  padding: 1.5rem;
+  background: rgba(0, 0, 0, 0.1);
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+@media (max-width: 900px) {
+  .topbar-container {
+    padding: 0.8rem 1rem;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  // Add a hamburger menu later if needed
+  .footer-inner {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    text-align: center;
+  }
+}

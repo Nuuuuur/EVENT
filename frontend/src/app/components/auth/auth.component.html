@@ -1,0 +1,53 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="brand-icon">✨</div>
+    <h1>{{ mode === 'login' ? 'Login' : 'Create Account' }}</h1>
+    <p class="subtitle">
+      {{ mode === 'login' ? 'Welcome back to Mawid' : 'Join us and discover a world of events' }}
+    </p>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" [class.loading]="loading" novalidate>
+      <div class="field" *ngIf="mode === 'register'">
+        <label for="fullName">Full Name</label>
+        <input id="fullName" type="text" formControlName="fullName" placeholder="Ex: John Doe">
+      </div>
+
+      <div class="field">
+        <label for="email">Email Address</label>
+        <input id="email" type="email" required formControlName="email" placeholder="name@example.com">
+        <span class="error-msg" *ngIf="form.controls.email.invalid && form.controls.email.touched">Invalid email
+          address</span>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" type="password" required minlength="6" formControlName="password"
+          placeholder="Min 6 characters">
+        <span class="error-msg" *ngIf="form.controls.password.invalid && form.controls.password.touched">Password is too
+          short</span>
+      </div>
+
+      <div class="field" *ngIf="mode === 'register'">
+        <label for="role">Account Type</label>
+        <div class="select-wrapper">
+          <select id="role" formControlName="role">
+            <option value="ROLE_PARTICIPANT">Participant (I want to find events)</option>
+            <option value="ROLE_ORGANIZER">Organizer (I want to publish events)</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="submit" [disabled]="loading" class="submit-btn">
+        {{ loading ? 'Loading...' : (mode === 'login' ? 'Login' : 'Create Account') }}
+      </button>
+
+      <div class="success-alert" *ngIf="success">{{ success }}</div>
+      <div class="error-alert" *ngIf="error">{{ error }}</div>
+    </form>
+
+    <p class="switch">
+      {{ mode === 'login' ? 'Don\'t have an account?' : 'Already have an account?' }}
+      <a (click)="switchMode()">{{ mode === 'login' ? 'Register Now' : 'Login' }}</a>
+    </p>
+  </div>
+</div>

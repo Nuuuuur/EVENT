@@ -1,0 +1,59 @@
+<div class="detail-page" *ngIf="event">
+  <header class="header">
+    <div class="header-image" *ngIf="event.imageUrl">
+      <img [src]="event.imageUrl" [alt]="event.title">
+    </div>
+    <div class="header-content">
+      <p class="kicker">{{ event.type || 'Event' }}</p>
+      <h1>{{ event.title }}</h1>
+      <p class="muted">{{ event.location || 'Location TBA' }}</p>
+    </div>
+    <div class="dates">
+      <span *ngIf="event.startDate"><strong>Start: </strong> {{ event.startDate | date:'dd MMM, HH:mm' }}</span>
+      <span *ngIf="event.endDate"><strong>End: </strong> {{ event.endDate | date:'dd MMM, HH:mm' }}</span>
+      <span><strong>Participants: </strong> {{ event.currentParticipants || 0 }}{{ event.maxParticipants ? ' / ' +
+        event.maxParticipants : '' }}</span>
+    </div>
+  </header>
+
+  <section class="body">
+    <div class="description-card">
+      <h3>About the Event</h3>
+      <p>{{ event.description }}</p>
+    </div>
+
+    <div class="actions">
+      <button class="btn-primary" (click)="register()" *ngIf="!isOrganizer()">Register Now</button>
+      <button class="btn-ghost" (click)="cancel()" *ngIf="!isOrganizer()">Cancel Registration</button>
+    </div>
+
+    <div class="alerts">
+      <div class="success" *ngIf="message">{{ message }}</div>
+      <div class="error" *ngIf="error">{{ error }}</div>
+    </div>
+  </section>
+
+  <section class="participants" *ngIf="isOrganizer()">
+    <h3>Participant List</h3>
+    <p *ngIf="!participants.length" class="muted">No participants yet.</p>
+    <div class="table-container" *ngIf="participants.length">
+      <table>
+        <thead>
+          <tr>
+            <th>User ID</th>
+            <th>Registered At</th>
+          </tr>
+        </thead>
+        <tbody>
+          <li *ngFor="let p of participants" class="table-row">
+            <span>#{{ p.userId }}</span>
+            <span>{{ p.registeredAt | date:'short' }}</span>
+          </li>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<div class="loading" *ngIf="loading">Loading...</div>
+<div class="error" *ngIf="!loading && !event && error">{{ error }}</div>

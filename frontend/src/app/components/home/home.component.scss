@@ -1,0 +1,224 @@
+@import '../../../styles.scss';
+
+.home-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.hero {
+    position: relative;
+    padding: 6rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 4rem;
+    overflow: hidden;
+
+    @media (max-width: 968px) {
+        flex-direction: column;
+        text-align: center;
+        padding: 4rem 1.5rem;
+    }
+}
+
+.hero-content {
+    flex: 1;
+    z-index: 10;
+    animation: fadeRight 0.8s ease-out; // Updated animation for RTL context
+
+    .badge {
+        display: inline-block;
+        padding: 0.5rem 1.2rem;
+        background: rgba($accent, 0.2);
+        color: darken($accent, 15%);
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 0.9rem;
+        margin-bottom: 1.5rem;
+        border: 1px solid rgba($accent, 0.4);
+    }
+
+    h1 {
+        font-size: 4rem;
+        line-height: 1.2;
+        color: $text-primary;
+        margin-bottom: 1.5rem;
+        font-weight: 800;
+
+        .highlight {
+            position: relative;
+            color: $primary;
+            z-index: 1;
+
+            &::after {
+                content: '';
+                position: absolute;
+                bottom: 5px;
+                left: 0;
+                right: 0;
+                height: 15px;
+                background: rgba($accent, 0.3);
+                z-index: -1;
+                transform: rotate(-2deg);
+            }
+        }
+
+        @media (max-width: 768px) {
+            font-size: 2.5rem;
+        }
+    }
+
+    p {
+        font-size: 1.3rem;
+        color: $text-secondary;
+        margin-bottom: 2.5rem;
+        line-height: 1.7;
+        max-width: 540px;
+
+        @media (max-width: 968px) {
+            margin-left: auto;
+            margin-right: auto;
+        }
+    }
+}
+
+.cta-group {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+
+    @media (max-width: 968px) {
+        justify-content: center;
+    }
+
+    .btn-primary {
+        padding: 1rem 2.5rem;
+        background: linear-gradient(45deg, $primary, $primary-dark);
+        color: white;
+        border-radius: 50px;
+        font-weight: 700;
+        box-shadow: 0 10px 25px rgba($primary, 0.3);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+        &:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 35px rgba($primary, 0.4);
+        }
+    }
+
+    .btn-secondary {
+        padding: 1rem 2.5rem;
+        background: white;
+        color: $secondary;
+        border: 2px solid $secondary;
+        border-radius: 50px;
+        font-weight: 700;
+        transition: all 0.3s ease;
+
+        &:hover {
+            background: $secondary;
+            color: white;
+        }
+    }
+}
+
+.hero-image {
+    flex: 1;
+    position: relative;
+    height: 400px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    .blob {
+        position: absolute;
+        border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+        opacity: 0.8;
+    }
+
+    .b1 {
+        width: 320px;
+        height: 320px;
+        background: linear-gradient(135deg, rgba($primary, 0.2), rgba($accent, 0.2));
+        animation: morph 8s ease-in-out infinite;
+    }
+
+    .b2 {
+        width: 280px;
+        height: 280px;
+        background: linear-gradient(135deg, rgba($secondary, 0.3), rgba($secondary, 0.1));
+        animation: morph 10s ease-in-out infinite reverse;
+        margin-left: -50px;
+    }
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    padding: 4rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+
+    .feature-card {
+        background: white;
+        padding: 2.5rem;
+        border-radius: 20px;
+        border-bottom: 5px solid $primary; // Solid bottom strip
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        transition: transform 0.3s ease;
+
+        &:hover {
+            transform: translateY(-10px);
+        }
+
+        .icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: $dark;
+        }
+
+        p {
+            color: $text-secondary;
+            font-size: 1.1rem;
+        }
+    }
+}
+
+@keyframes fadeRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+
+    // RTL friendly
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes morph {
+
+    0%,
+    100% {
+        border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+    }
+
+    34% {
+        border-radius: 70% 30% 50% 50% / 30% 30% 70% 70%;
+    }
+
+    67% {
+        border-radius: 100% 60% 60% 100% / 100% 100% 60% 60%;
+    }
+}
