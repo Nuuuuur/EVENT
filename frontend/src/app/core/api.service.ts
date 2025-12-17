@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { API_BASE_URL } from './api.config';
-import { DashboardStats, EventItem, EventPayload, NotificationItem, Registration } from './models';
+import { DashboardStats, EventItem, EventPayload, NotificationItem, Registration, UserResponse } from './models';
 
 @Injectable({ providedIn: 'root' })
 export class ApiService {
@@ -77,5 +77,9 @@ export class ApiService {
 
   getMyEvents(): Observable<EventItem[]> {
     return this.http.get<EventItem[]>(`${API_BASE_URL}/api/events/my-events`);
+  }
+
+  getUsers(): Observable<UserResponse[]> {
+    return this.http.get<UserResponse[]>(`${API_BASE_URL}/api/users`);
   }
 }

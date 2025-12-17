@@ -1,0 +1,68 @@
+<div class="overlay" (click)="onClose()">
+    <div class="modal" (click)="$event.stopPropagation()">
+        <header>
+            <h3>Participants for: {{ eventTitle }}</h3>
+            <button class="close-btn" (click)="onClose()">×</button>
+        </header>
+
+        <div class="content">
+            <div *ngIf="loading" class="loading">Loading participants...</div>
+            <div *ngIf="error" class="error">{{ error }}</div>
+
+            <div *ngIf="!loading && !error" class="table-container">
+                <table *ngIf="participants.length; else noParticipants">
+                    <thead>
+                        <tr>
+                            <th>User</th>
+                            <th>Registered At</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let p of participants">
+                            <td>
+                                <div class="user-info">
+                                    <span class="name">{{ p.user?.fullName || 'Unknown User' }}</span>
+                                    <span class="email">{{ p.user?.email }}</span>
+                                </div>
+                            </td>
+                            <td>{{ p.registeredAt | date:'mediumDate' }}</td>
+                            <td>
+                                <span class="badge" [ngClass]="p.status.toLowerCase()">{{ p.status }}</span>
+                            </td>
+                            <td class="actions">
+                                <button *ngIf="p.status === 'PENDING'" class="btn-icon approve" title="Approve"
+                                    (click)="updateStatus(p.id, 'APPROVED')">
+                                    Available
+                                </button>
+                                <button *ngIf="p.status === 'PENDING'" class="btn-icon reject" title="Reject"
+                                    (click)="updateStatus(p.id, 'REJECTED')">
+                                    Full
+                                </button>
+
+                                <!-- Show current status action if already decided, or allow changing back? 
+                     User request implied "Approve/Reject registrations". 
+                     Usually you can change status anytime. Let's allowing changing status anytime for flexibility.
+                -->
+                                <ng-container *ngIf="p.status !== 'PENDING'">
+                                    <!-- Optional: Allow re-approving or re-rejecting if needed, or just show text -->
+                                    <button class="btn-small" *ngIf="p.status === 'REJECTED'"
+                                        (click)="updateStatus(p.id, 'APPROVED')">Approve</button>
+                                    <button class="btn-small warn" *ngIf="p.status === 'APPROVED'"
+                                        (click)="updateStatus(p.id, 'REJECTED')">Reject</button>
+                                </ng-container>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <ng-template #noParticipants>
+                    <div class="empty-state">
+                        <p>No participants registered yet.</p>
+                    </div>
+                </ng-template>
+            </div>
+        </div>
+    </div>
+</div>

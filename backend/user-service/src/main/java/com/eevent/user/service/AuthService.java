@@ -38,6 +38,9 @@ public class AuthService {
         }
         User user = new User();
         user.setEmail(request.getEmail());
+        if (request.getPassword().length() < 6) {
+            throw new IllegalArgumentException("Password must be at least 6 characters");
+        }
         user.setPassword(passwordEncoder.encode(request.getPassword()));
         user.setFullName(request.getFullName());
         String role = request.getRole() == null ? "ROLE_PARTICIPANT" : request.getRole();

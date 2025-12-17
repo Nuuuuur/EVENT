@@ -67,10 +67,10 @@ public class RegistrationService {
 
         // Notify user
         String message = status == RegistrationStatus.APPROVED
-                ? "لقد تم قبول تسجيلك في " + event.getTitle()
-                : "نأسف، تم رفض تسجيلك في " + event.getTitle();
+                ? "Your registration for " + event.getTitle() + " has been approved."
+                : "Your registration for " + event.getTitle() + " has been rejected.";
 
-        notificationClient.sendNotification(registration.getUserId(), "تحديث حالة التسجيل", message);
+        notificationClient.sendNotification(registration.getUserId(), "Registration Update", message);
 
         return toDTO(saved);
     }

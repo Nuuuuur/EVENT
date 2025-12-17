@@ -1,0 +1,31 @@
+<div class="user-list-container">
+    <h3>Registered Users</h3>
+
+    <div *ngIf="loading" class="loading">Loading users...</div>
+    <div *ngIf="error" class="error">{{ error }}</div>
+
+    <table *ngIf="!loading && !error && users.length">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Full Name</th>
+                <th>Email</th>
+                <th>Role</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let user of users">
+                <td>#{{ user.id }}</td>
+                <td>{{ user.fullName }}</td>
+                <td>{{ user.email }}</td>
+                <td>
+                    <span class="badge" [ngClass]="user.role.toLowerCase()">{{ user.role }}</span>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div *ngIf="!loading && !users.length" class="empty-state">
+        No users found.
+    </div>
+</div>

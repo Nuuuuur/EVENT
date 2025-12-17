@@ -8,7 +8,12 @@
     <a routerLink="/events" class="btn-ghost">Back to Events</a>
   </header>
 
-  <section class="stats" *ngIf="stats">
+  <div class="tabs">
+    <button class="tab-btn" [class.active]="viewMode === 'events'" (click)="viewMode = 'events'">My Events</button>
+    <button class="tab-btn" [class.active]="viewMode === 'users'" (click)="viewMode = 'users'">Registered Users</button>
+  </div>
+
+  <section class="stats" *ngIf="stats && viewMode === 'events'">
     <div class="stat-card">
       <p>Total</p>
       <strong>{{ stats.totalEvents }}</strong>
@@ -27,7 +32,7 @@
     </div>
   </section>
 
-  <section class="form-card">
+  <section class="form-card" *ngIf="viewMode === 'events'">
     <div class="form-header">
       <h3>{{ editingId ? 'Edit Event' : 'Create New Event' }}</h3>
       <button class="btn-ghost" *ngIf="editingId" (click)="resetForm()">Cancel Edit</button>
@@ -121,7 +126,7 @@
     <div class="alert error" *ngIf="error">{{ error }}</div>
   </section>
 
-  <section class="list">
+  <section class="list" *ngIf="viewMode === 'events'">
     <h3>Event List</h3>
     <p class="muted" *ngIf="!events.length && !loading">No events yet. Create your first event!</p>
 
@@ -148,9 +153,18 @@
         <div class="actions">
           <button class="btn-icon edit" (click)="edit(event)">Edit</button>
           <button class="btn-icon view" [routerLink]="['/events', event.id]">Details</button>
+          <button class="btn-icon participants" (click)="showParticipants(event)">Participants</button>
           <button class="btn-icon delete" (click)="delete(event.id)">Delete</button>
         </div>
       </article>
     </div>
   </section>
+
+  <section class="list" *ngIf="viewMode === 'users'">
+    <app-user-list></app-user-list>
+  </section>
+
+  <app-participant-list *ngIf="selectedEvent" [eventId]="selectedEvent.id" [eventTitle]="selectedEvent.title"
+    (close)="closeParticipants()">
+  </app-participant-list>
 </div>

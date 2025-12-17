@@ -23,6 +23,14 @@ spring:
           uri: lb://notification-service
           predicates:
             - Path=/api/notifications/**
+        - id: registration-service-route
+          uri: lb://event-service
+          predicates:
+            - Path=/api/registrations/**
+        - id: user-service-list
+          uri: lb://user-service
+          predicates:
+            - Path=/api/users/**
 
 eureka:
   client:

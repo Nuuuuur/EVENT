@@ -5,17 +5,21 @@ import { RouterModule } from '@angular/router';
 import { ApiService } from '../../core/api.service';
 import { DashboardStats, EventItem } from '../../core/models';
 import { CITIES, EVENT_TYPES } from '../../core/constants';
+import { ParticipantListComponent } from './participant-list/participant-list.component';
+import { UserListComponent } from './user-list/user-list.component';
 
 @Component({
   selector: 'app-organizer-dashboard',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, RouterModule],
+  imports: [CommonModule, ReactiveFormsModule, RouterModule, ParticipantListComponent, UserListComponent],
   templateUrl: './organizer-dashboard.component.html',
   styleUrls: ['./organizer-dashboard.component.scss']
 })
 export class OrganizerDashboardComponent implements OnInit {
   stats?: DashboardStats;
   events: EventItem[] = [];
+  selectedEvent: EventItem | null = null;
+  viewMode: 'events' | 'users' = 'events';
   loading = true;
   error = '';
   success = '';
@@ -177,6 +181,14 @@ export class OrganizerDashboardComponent implements OnInit {
       },
       error: (err) => this.error = err?.error?.message || 'Suppression impossible'
     });
+  }
+
+  showParticipants(event: EventItem) {
+    this.selectedEvent = event;
+  }
+
+  closeParticipants() {
+    this.selectedEvent = null;
   }
 
   resetForm(): void {

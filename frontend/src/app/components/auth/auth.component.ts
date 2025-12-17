@@ -29,7 +29,7 @@ export class AuthComponent implements OnInit {
     private authService: AuthService,
     private router: Router,
     private route: ActivatedRoute
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.mode = (this.route.snapshot.data['mode'] as 'login' | 'register') || 'login';
@@ -46,11 +46,17 @@ export class AuthComponent implements OnInit {
     this.success = '';
     const raw = this.form.getRawValue();
     if (this.mode === 'register' && !raw.fullName.trim()) {
-      this.error = 'Le nom complet est requis';
+      this.error = 'Full name is required';
       return;
     }
     if (this.form.invalid) {
-      this.form.markAllAsTouched();
+      if (this.form.get('password')?.hasError('minlength')) {
+        this.error = 'Password must be at least 6 characters';
+      } else if (this.form.get('email')?.hasError('email')) {
+        this.error = 'Invalid email address';
+      } else {
+        this.error = 'Please fill in all required fields';
+      }
       return;
     }
     this.loading = true;
@@ -59,22 +65,22 @@ export class AuthComponent implements OnInit {
     const action$ = this.mode === 'login'
       ? this.authService.login({ email: email ?? '', password: password ?? '' })
       : this.authService.register({
-          email: email ?? '',
-          password: password ?? '',
-          fullName: fullName ?? '',
-          role: role ?? 'ROLE_PARTICIPANT'
-        });
+        email: email ?? '',
+        password: password ?? '',
+        fullName: fullName ?? '',
+        role: role ?? 'ROLE_PARTICIPANT'
+      });
 
     action$.subscribe({
       next: () => {
         this.loading = false;
         const redirectUrl = this.route.snapshot.queryParamMap.get('redirect') || '/events';
-        this.success = this.mode === 'login' ? 'Connexion reussie' : 'Compte cree avec succes';
+        this.success = this.mode === 'login' ? 'Login successful' : 'Account created successfully';
         setTimeout(() => this.router.navigateByUrl(redirectUrl), 350);
       },
       error: (err) => {
         this.loading = false;
-        this.error = err?.error?.message || err?.message || 'Une erreur est survenue';
+        this.error = err?.error?.message || err?.message || 'An error occurred';
       }
     });
   }
