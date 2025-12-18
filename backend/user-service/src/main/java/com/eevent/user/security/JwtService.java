@@ -16,7 +16,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Function;
-
+// Nahot role w userId fel JWT 3ashan el services t3ref ta3mel authorize bel sor3a.
 @Service
 public class JwtService {
 

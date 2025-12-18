@@ -4,7 +4,7 @@ import { ActivatedRoute, RouterModule } from '@angular/router';
 import { ApiService } from '../../core/api.service';
 import { AuthService } from '../../core/auth.service';
 import { EventItem, Registration } from '../../core/models';
-
+// El montazem bas yshof el attendees; el nas el taneh mish mohtageen.
 @Component({
   selector: 'app-event-detail',
   standalone: true,
@@ -37,6 +37,7 @@ export class EventDetailComponent implements OnInit {
         this.event = event;
         this.loading = false;
         if (this.auth.isOrganizer()) {
+          // El montazem bas yshof el attendees; el nas el taneh mish mohtageen.
           this.loadParticipants(event.id);
         }
       },

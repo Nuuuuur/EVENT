@@ -18,7 +18,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
-
+// La tajawaz el maxParticipants; ma bidna overbooking.
 @Service
 public class EventService {
 

@@ -4,7 +4,7 @@ import com.eevent.event.dto.NotificationRequest;
 import org.springframework.stereotype.Component;
 import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Mono;
-
+// Fire-and-forget; law wa2a3 ma n2assish el main flow.
 @Component
 public class NotificationClient {
 

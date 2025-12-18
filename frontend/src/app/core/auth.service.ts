@@ -4,7 +4,7 @@ import { BehaviorSubject, Observable, tap } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { API_BASE_URL } from './api.config';
 import { AuthResponse, UserSession } from './models';
-
+readSession: // Jeeb el session min localStorage; tfadalha if it looks m3attal.
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private sessionSubject = new BehaviorSubject<UserSession | null>(this.readSession());
@@ -45,6 +45,7 @@ export class AuthService {
   }
 
   private persistSession(session: UserSession): void {
+    // Khazen el session bel localStorage 3ashan yfdal ma3ana ba3d el refresh.
     localStorage.setItem('session', JSON.stringify(session));
     this.sessionSubject.next(session);
   }

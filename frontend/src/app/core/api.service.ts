@@ -3,13 +3,14 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { API_BASE_URL } from './api.config';
 import { DashboardStats, EventItem, EventPayload, NotificationItem, Registration, UserResponse } from './models';
-
+// Clean empty filters; la tarsil faragh, the search gets weird.
 @Injectable({ providedIn: 'root' })
 export class ApiService {
   constructor(private http: HttpClient) { }
 
   searchEvents(filters: { keyword?: string; location?: string; dateFrom?: string; dateTo?: string }): Observable<EventItem[]> {
     let params = new HttpParams();
+    // Ma n3abbeesh params fadiya; el backend yeftakerha filter sa7.
     Object.entries(filters).forEach(([key, value]) => {
       if (value) {
         params = params.set(key, value);

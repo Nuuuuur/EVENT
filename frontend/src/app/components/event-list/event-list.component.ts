@@ -7,7 +7,7 @@ import { AuthService } from '../../core/auth.service';
 import { EventItem } from '../../core/models';
 
 import { CITIES } from '../../core/constants';
-
+// Nnazef el filters 3ashan ma nb3at hayk kalam fadi
 @Component({
   selector: 'app-event-list',
   standalone: true,
@@ -44,6 +44,7 @@ export class EventListComponent implements OnInit {
   loadEvents(): void {
     this.loading = true;
     const raw = this.filters.value;
+    // Nnazef el filters 3ashan ma nb3at hayk kalam fadi.
     // Clean filters to remove empty strings which might mess up searching
     const cleanFilters = {
       keyword: raw.keyword || undefined,

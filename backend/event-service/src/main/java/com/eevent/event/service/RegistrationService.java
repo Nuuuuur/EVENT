@@ -17,7 +17,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.stream.Collectors;
-
+// El organizer bas y2dar yghayar status.
 @Service
 public class RegistrationService {
 

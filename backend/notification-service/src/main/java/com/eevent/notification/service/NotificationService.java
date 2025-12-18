@@ -11,7 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
-
+// El sahib aw organizer bas yshof el notifications.
 @Service
 public class NotificationService {
 

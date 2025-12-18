@@ -3,7 +3,7 @@ import { Component, OnInit } from '@angular/core';
 import { ApiService } from '../../core/api.service';
 import { AuthService } from '../../core/auth.service';
 import { NotificationItem } from '../../core/models';
-
+// Tarjama sreea bas, mish i18n kamel (just enough).
 @Component({
   selector: 'app-notifications',
   standalone: true,

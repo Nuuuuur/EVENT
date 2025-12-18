@@ -7,7 +7,7 @@ import { DashboardStats, EventItem } from '../../core/models';
 import { CITIES, EVENT_TYPES } from '../../core/constants';
 import { ParticipantListComponent } from './participant-list/participant-list.component';
 import { UserListComponent } from './user-list/user-list.component';
-
+// Ma tnazzelsh ghair soora; ay haga taniya btetrafad.
 @Component({
   selector: 'app-organizer-dashboard',
   standalone: true,
